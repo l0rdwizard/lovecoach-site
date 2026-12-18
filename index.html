@@ -12,7 +12,7 @@ h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
 .btn{display:inline-block;background:#fff;color:#0B3B44;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:17px 32px;box-shadow:0 10px 26px rgba(0,0,0,.3);border:0;cursor:pointer}
 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid var(--line);box-shadow:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 </style></head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -208,7 +208,7 @@ addEventListener('touchmove',function(e){var q=e.touches[0];if(q)lean(q.clientX,
 (function(){var c=document.getElementById('stars'),x=c.getContext('2d'),S=[],W,H;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;S=[];for(var i=0;i<Math.round(W*H/9000);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.4,p:Math.random()*6.3,s:.4+Math.random()*1.2})}
 function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var a=S[i],o=.35+.55*Math.abs(Math.sin(t/1000*a.s+a.p));x.globalAlpha=o;x.fillStyle='#fff';x.beginPath();x.arc(a.x,a.y,a.r,0,6.3);x.fill()}
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)}
 addEventListener('resize',size);size();requestAnimationFrame(draw)})();
 </script>
 </body></html>
